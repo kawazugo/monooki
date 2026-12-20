@@ -1,16 +1,51 @@
 ---
+const title = 'Mono Note';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{title}</h1>
+      <p>つくったもの、試したこと。</p>
+      <span>Coming Soon</span>
+    </main>
+  </body>
 </html>
+
+<style>
+  body {
+    margin: 0;
+    background: #f8f7f3;
+    color: #262b28;
+    font-family: system-ui, sans-serif;
+  }
+
+  main {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(48px, 8vw, 80px);
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 16px 0 32px;
+  }
+
+  span {
+    color: #356a5d;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+</style>
