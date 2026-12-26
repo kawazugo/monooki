@@ -1,4 +1,4 @@
-name: Deploy Mono Note
+name: Deploy monooki
 
 on:
   push:
