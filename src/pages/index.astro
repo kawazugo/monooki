@@ -1,5 +1,11 @@
 ---
+import { getLatestWorks } from '../lib/microcms';
+
 const title = 'monooki';
+const works = await getLatestWorks(
+  import.meta.env.MICROCMS_SERVICE_DOMAIN,
+  import.meta.env.MICROCMS_API_KEY,
+);
 ---
 
 <html lang="ja">
@@ -12,7 +18,17 @@ const title = 'monooki';
     <main>
       <h1>{title}</h1>
       <p>つくったもの、試したこと。</p>
-      <span>Coming Soon</span>
+      {works.length ? (
+        <section>
+          <h2>Latest Works</h2>
+          {works.map((work) => (
+            <article>
+              <h3>{work.title}</h3>
+              <p>{work.summary}</p>
+            </article>
+          ))}
+        </section>
+      ) : <span>Coming Soon</span>}
     </main>
   </body>
 </html>
